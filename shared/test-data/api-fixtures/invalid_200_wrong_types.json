@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "body": {
+    "original": "Hi",
+    "telugu": 123,
+    "roman_telugu": [
+      "Hi"
+    ],
+    "tone": "casual"
+  },
+  "client_must": "validate types; treat as server error"
+}

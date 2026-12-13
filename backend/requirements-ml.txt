@@ -1,0 +1,10 @@
+# Phase 2 model dependencies (CPU). Install AFTER requirements.txt:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-ml.txt
+# (torch is listed here for completeness; the CPU index URL above avoids the 2+ GB CUDA build.)
+torch==2.5.1
+transformers==4.46.3
+sentencepiece==0.2.0
+safetensors==0.4.5
+huggingface_hub==0.26.5
+IndicTransToolkit==1.1.1

@@ -1,0 +1,37 @@
+{
+  "_note": "Phase 1 development fixtures only. NOT reviewed by native speakers. Replaced by IndicTrans2/IndicXlit in Phase 2.",
+  "translations": {
+    "where are you going?": {
+      "casual": "నువ్వు ఎక్కడికి వెళ్తున్నావు?",
+      "formal": "మీరు ఎక్కడికి వెళ్తున్నారు?"
+    },
+    "how are you?": {
+      "casual": "ఎలా ఉన్నావు?",
+      "formal": "ఎలా ఉన్నారు?"
+    },
+    "hello": {
+      "casual": "హలో",
+      "formal": "నమస్కారం"
+    },
+    "thank you": {
+      "casual": "థాంక్స్",
+      "formal": "ధన్యవాదాలు"
+    },
+    "i will call you later.": {
+      "casual": "నేను నీకు తర్వాత ఫోన్ చేస్తాను.",
+      "formal": "నేను మీకు తర్వాత ఫోన్ చేస్తాను."
+    }
+  },
+  "transliterations": {
+    "నువ్వు ఎక్కడికి వెళ్తున్నావు?": "Nuvvu ekkadiki veltunnavu?",
+    "మీరు ఎక్కడికి వెళ్తున్నారు?": "Meeru ekkadiki veltunnaru?",
+    "ఎలా ఉన్నావు?": "Ela unnavu?",
+    "ఎలా ఉన్నారు?": "Ela unnaru?",
+    "హలో": "Hello",
+    "నమస్కారం": "Namaskaram",
+    "థాంక్స్": "Thanks",
+    "ధన్యవాదాలు": "Dhanyavaadaalu",
+    "నేను నీకు తర్వాత ఫోన్ చేస్తాను.": "Nenu neeku tarvata phone chestanu.",
+    "నేను మీకు తర్వాత ఫోన్ చేస్తాను.": "Nenu meeku tarvata phone chestanu."
+  }
+}

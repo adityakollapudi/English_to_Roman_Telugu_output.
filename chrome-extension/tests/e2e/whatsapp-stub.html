@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Stand-in for WhatsApp Web, served by the test at https://web.whatsapp.com/.
+     Same compose-box structure as the real page; records anything that looks like sending. -->
+<html><head><meta charset="utf-8"><title>WhatsApp (test stub)</title></head>
+<body>
+  <div id="app">
+    <div id="side">Chats</div>
+    <div id="main">
+      <div class="messages"><div class="msg">PRIVATE-CHAT-MESSAGE do not read</div></div>
+      <footer>
+        <div contenteditable="true" role="textbox" data-tab="10" aria-label="Type a message"
+             style="min-height:20px;border:1px solid #ccc;padding:6px"></div>
+        <button aria-label="Send" id="send">Send</button>
+      </footer>
+    </div>
+  </div>
+  <script>
+    window.__sent = 0; window.__enter = 0;
+    document.getElementById("send").addEventListener("click", () => window.__sent++);
+    // Enter pressed in the message box = WhatsApp would send.
+    document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest && e.target.closest("footer")) window.__enter++; }, true);
+    // Like WhatsApp: typing anywhere moves focus to the message box.
+    document.addEventListener("keydown", (e) => {
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) document.querySelector("footer [contenteditable]").focus();
+    });
+    if (location.hash === "#lexical") {
+      // Like WhatsApp's editor (Lexical): handles paste events itself.
+      const box = document.querySelector("footer [contenteditable]");
+      box.addEventListener("paste", (e) => {
+        e.preventDefault();
+        for (const line of e.clipboardData.getData("text/plain").split("\n")) {
+          const p = document.createElement("p"); p.textContent = line; box.appendChild(p);
+        }
+        window.__pasteHandled = true;
+      });
+    }
+  </script>
+</body></html>

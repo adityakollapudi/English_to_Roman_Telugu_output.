@@ -1,0 +1,70 @@
+{
+  "eval_set": "eval_set_v1.jsonl",
+  "engines": "indictrans2+indicxlit",
+  "mode": "in-process",
+  "run_at": "2026-12-12T16:55:19",
+  "items": 71,
+  "passed_all_checks": 69,
+  "pass_rate": 0.972,
+  "by_category": {
+    "abbreviations": {
+      "items": 6,
+      "passed": 6
+    },
+    "casual": {
+      "items": 8,
+      "passed": 8
+    },
+    "edge": {
+      "items": 6,
+      "passed": 6
+    },
+    "emoji": {
+      "items": 4,
+      "passed": 3
+    },
+    "formal": {
+      "items": 6,
+      "passed": 6
+    },
+    "long": {
+      "items": 4,
+      "passed": 4
+    },
+    "mixed": {
+      "items": 6,
+      "passed": 6
+    },
+    "names_places": {
+      "items": 4,
+      "passed": 4
+    },
+    "numbers_dates": {
+      "items": 9,
+      "passed": 8
+    },
+    "punctuation": {
+      "items": 6,
+      "passed": 6
+    },
+    "question": {
+      "items": 6,
+      "passed": 6
+    },
+    "simple": {
+      "items": 6,
+      "passed": 6
+    }
+  },
+  "failed_checks": {
+    "lost_in_telugu": 1,
+    "lost_in_roman": 1,
+    "length_ratio": 1
+  },
+  "latency_ms": {
+    "p50": 1493,
+    "p95": 3558,
+    "max": 38608,
+    "mean": 2349
+  }
+}

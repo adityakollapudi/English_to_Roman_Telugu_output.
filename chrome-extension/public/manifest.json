@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TeluguConnect",
+  "short_name": "TeluguConnect",
+  "version": "0.1.0",
+  "description": "Translate English messages to Telugu script or Roman Telugu and insert them into WhatsApp Web. You always press Send.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "TeluguConnect",
+    "default_popup": "src/popup/index.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "options_page": "src/options/index.html",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Open/close the translator on WhatsApp Web"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "minimum_chrome_version": "116"
+}

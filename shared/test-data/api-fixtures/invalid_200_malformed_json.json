@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_body": "{\"original\": \"Hi\", \"telugu\": ",
+  "client_must": "treat as server error; never insert partial text"
+}

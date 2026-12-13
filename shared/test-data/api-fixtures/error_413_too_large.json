@@ -1,0 +1,10 @@
+{
+  "status": 413,
+  "body": {
+    "error": {
+      "code": "request_too_large",
+      "message": "Request body exceeds 16384 bytes."
+    }
+  },
+  "client_must": "show 'Message too long'; do not retry"
+}

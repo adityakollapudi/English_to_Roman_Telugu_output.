@@ -1,0 +1,4 @@
+# TeluguConnect Windows app – runtime
+PySide6-Essentials==6.12.1   # QtCore/QtGui/QtWidgets/QtNetwork only (smaller than full PySide6)
+shiboken6==6.12.1
+httpx==0.29.0

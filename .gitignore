@@ -1,0 +1,55 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Secrets / local config ---
+.env
+*.env.local
+
+# --- Model weights & caches (large, never commit) ---
+backend/model_cache/
+*.pt
+*.bin
+*.safetensors
+
+# --- Node / Chrome extension ---
+node_modules/
+chrome-extension/dist/
+
+# --- Android ---
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.keystore
+*.jks
+
+# --- Windows app ---
+windows-app/build/
+windows-app/dist/
+*.spec
+!windows-app/TeluguConnect.spec
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+integration/results/
+backend/.env.production
+deploy/models/
+android/keystore.properties
+*.jks
+*.keystore
+release/
+windows-app/teluguconnect_desktop/_release.py

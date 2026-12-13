@@ -1,0 +1,10 @@
+{
+  "status": 503,
+  "body": {
+    "error": {
+      "code": "engine_unavailable",
+      "message": "Translation model is not loaded. Check /health and server logs."
+    }
+  },
+  "client_must": "show 'Translator is starting or unavailable, try again shortly'; allow manual retry"
+}

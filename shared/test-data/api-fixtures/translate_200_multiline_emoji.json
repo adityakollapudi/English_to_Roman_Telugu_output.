@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body": {
+    "original": "Hi!\nGreat job!! 🎉",
+    "telugu": "హాయ్!\nగొప్ప పని!! 🎉",
+    "roman_telugu": "Hoy!\nGoppa pani!! 🎉",
+    "tone": "casual",
+    "output_format": "both",
+    "engine": {
+      "translation": "indictrans2",
+      "transliteration": "indicxlit"
+    }
+  },
+  "client_must": "preserve newlines and emoji exactly when inserting"
+}

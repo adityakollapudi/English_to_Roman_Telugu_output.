@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body": {
+    "original": "Where are you going?",
+    "telugu": "ఎక్కడికి వెళుతున్నావు?",
+    "roman_telugu": "Ekkadiki velutunnavu?",
+    "tone": "casual",
+    "output_format": "both",
+    "engine": {
+      "translation": "indictrans2",
+      "transliteration": "indicxlit"
+    }
+  },
+  "client_must": "show both outputs"
+}

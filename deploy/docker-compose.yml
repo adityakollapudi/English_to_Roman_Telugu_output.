@@ -1,0 +1,47 @@
+# TeluguConnect production stack: backend (CPU) behind Caddy (automatic HTTPS).
+#
+#   cd deploy
+#   cp ../backend/.env.production.example ../backend/.env.production   # then edit it
+#   DOMAIN=api.example.com docker compose up -d --build
+#
+# Only Caddy is reachable from the internet (ports 80/443). The backend has no published
+# port, so it can trust the X-Forwarded-For header Caddy sets (used for per-IP rate limits).
+services:
+  backend:
+    build: ../backend
+    env_file: ../backend/.env.production
+    volumes:
+      - ${MODELS_DIR:-./models}:/models:ro     # indictrans2-en-indic-dist-200M/ and indicxlit-indic-en/
+    restart: unless-stopped
+    mem_limit: 3g                              # measured peak ~1.4 GB resident, ~2.5 GB committed
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    networks: [internal]
+
+  caddy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN, e.g. DOMAIN=api.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                       # TLS certificates (Let's Encrypt)
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [internal]
+
+networks:
+  internal:
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,71 @@
+{"id": "simple-01", "category": "simple", "text": "Good morning", "tone": "casual", "checks": {}}
+{"id": "simple-02", "category": "simple", "text": "I am going home.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "simple-03", "category": "simple", "text": "The food is ready.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "simple-04", "category": "simple", "text": "It is raining heavily today.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "simple-05", "category": "simple", "text": "I like this song.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "simple-06", "category": "simple", "text": "Thank you", "tone": "formal", "checks": {}}
+{"id": "casual-01", "category": "casual", "text": "Where are you going?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "casual-02", "category": "casual", "text": "Did you eat?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "casual-03", "category": "casual", "text": "Come home early today.", "tone": "casual", "checks": {"ends_with": ".", "second_person": true}}
+{"id": "casual-04", "category": "casual", "text": "Are you free this evening?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "casual-05", "category": "casual", "text": "Wait for me, I am coming.", "tone": "casual", "checks": {"ends_with": ".", "second_person": true}}
+{"id": "casual-06", "category": "casual", "text": "Send me the photos from yesterday.", "tone": "casual", "checks": {"ends_with": ".", "second_person": true}}
+{"id": "casual-07", "category": "casual", "text": "Can you pick me up from the bus stop?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "casual-08", "category": "casual", "text": "You are always late!", "tone": "casual", "checks": {"ends_with": "!", "second_person": true}}
+{"id": "formal-01", "category": "formal", "text": "Where are you going?", "tone": "formal", "checks": {"ends_with": "?"}}
+{"id": "formal-02", "category": "formal", "text": "Please send me the documents by Friday.", "tone": "formal", "checks": {"ends_with": "."}}
+{"id": "formal-03", "category": "formal", "text": "Could you please confirm the meeting time?", "tone": "formal", "checks": {"ends_with": "?"}}
+{"id": "formal-04", "category": "formal", "text": "Thank you for your help, sir.", "tone": "formal", "checks": {"ends_with": "."}}
+{"id": "formal-05", "category": "formal", "text": "I will not be able to attend the class tomorrow.", "tone": "formal", "checks": {"ends_with": "."}}
+{"id": "formal-06", "category": "formal", "text": "Kindly let me know your decision.", "tone": "formal", "checks": {"ends_with": "."}}
+{"id": "question-01", "category": "question", "text": "How are you?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "question-02", "category": "question", "text": "What time does the train leave?", "tone": "casual", "checks": {"ends_with": "?"}}
+{"id": "question-03", "category": "question", "text": "Why didn't you call me yesterday?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "question-04", "category": "question", "text": "Who is coming to the party?", "tone": "casual", "checks": {"ends_with": "?"}}
+{"id": "question-05", "category": "question", "text": "Is the shop open on Sunday?", "tone": "casual", "checks": {"ends_with": "?"}}
+{"id": "question-06", "category": "question", "text": "Have you finished your homework?", "tone": "casual", "checks": {"ends_with": "?", "second_person": true}}
+{"id": "long-01", "category": "long", "text": "I reached the office late today because there was heavy traffic near the flyover. The meeting had already started, so I sat at the back and took notes. Let's discuss it in the evening.", "tone": "casual", "checks": {"ends_with": ".", "min_sentences": 3}}
+{"id": "long-02", "category": "long", "text": "Hi!\nMom asked me to buy vegetables on the way home.\nCan you remind me at 6?", "tone": "casual", "checks": {"preserve": ["6"], "newlines": 2, "ends_with": "?"}}
+{"id": "long-03", "category": "long", "text": "Thank you so much for coming to my wedding. It meant a lot to our family, and we hope to see you again soon.", "tone": "formal", "checks": {"ends_with": "."}}
+{"id": "long-04", "category": "long", "text": "The exam results will be announced next week. If you need any help with the application form, tell me and I will come to your house.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "punct-01", "category": "punctuation", "text": "WHERE ARE YOU???", "tone": "casual", "checks": {"ends_with": "???"}}
+{"id": "punct-02", "category": "punctuation", "text": "Wow!!", "tone": "casual", "checks": {"ends_with": "!!"}}
+{"id": "punct-03", "category": "punctuation", "text": "I said \"no\".", "tone": "casual", "checks": {"preserve": ["\""], "ends_with": "."}}
+{"id": "punct-04", "category": "punctuation", "text": "Wait... I forgot my keys.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "punct-05", "category": "punctuation", "text": "Bring milk, bread, eggs and sugar.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "punct-06", "category": "punctuation", "text": "ok", "tone": "casual", "checks": {}}
+{"id": "num-01", "category": "numbers_dates", "text": "I will reach home at 7:30 pm.", "tone": "casual", "checks": {"preserve": ["7:30"], "ends_with": "."}}
+{"id": "num-02", "category": "numbers_dates", "text": "The meeting is at 5 pm on 12 March.", "tone": "formal", "checks": {"preserve": ["5", "12"], "ends_with": "."}}
+{"id": "num-03", "category": "numbers_dates", "text": "Pay ₹500 to Ravi before 15/08/2024.", "tone": "casual", "checks": {"preserve": ["₹500", "15/08/2024"], "ends_with": "."}}
+{"id": "num-04", "category": "numbers_dates", "text": "My number is 9876543210", "tone": "casual", "checks": {"preserve": ["9876543210"]}}
+{"id": "num-05", "category": "numbers_dates", "text": "The flight AI-202 leaves at 06:45.", "tone": "casual", "checks": {"preserve": ["AI-202", "06:45"], "ends_with": "."}}
+{"id": "num-06", "category": "numbers_dates", "text": "It costs $20.50 only.", "tone": "casual", "checks": {"preserve": ["$20.50"], "ends_with": "."}}
+{"id": "num-07", "category": "numbers_dates", "text": "We are 3 people, book a table for 3.", "tone": "casual", "checks": {"preserve": ["3"], "ends_with": "."}}
+{"id": "num-08", "category": "numbers_dates", "text": "I scored 95% in maths.", "tone": "casual", "checks": {"preserve": ["95"], "ends_with": "."}}
+{"id": "num-09", "category": "numbers_dates", "text": "See you on 1st January 2025.", "tone": "casual", "checks": {"preserve": ["2025"], "ends_with": "."}}
+{"id": "mixed-01", "category": "mixed", "text": "నేను వస్తాను, wait for me", "tone": "casual", "checks": {"keep_telugu": ["నేను వస్తాను"]}}
+{"id": "mixed-02", "category": "mixed", "text": "Call me when you reach, సరేనా?", "tone": "casual", "checks": {"keep_telugu": ["సరేనా"], "ends_with": "?"}}
+{"id": "mixed-03", "category": "mixed", "text": "అమ్మ said dinner is ready.", "tone": "casual", "checks": {"keep_telugu": ["అమ్మ"], "ends_with": "."}}
+{"id": "mixed-04", "category": "mixed", "text": "Open WhatsApp and check the group.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "mixed-05", "category": "mixed", "text": "Send the PDF to ravi@example.com", "tone": "casual", "checks": {"preserve": ["ravi@example.com"]}}
+{"id": "mixed-06", "category": "mixed", "text": "Check https://example.com/form?id=7 now", "tone": "casual", "checks": {"preserve": ["https://example.com/form?id=7"]}}
+{"id": "abbr-01", "category": "abbreviations", "text": "btw the party is at 8", "tone": "casual", "checks": {"preserve": ["8"]}}
+{"id": "abbr-02", "category": "abbreviations", "text": "u r late", "tone": "casual", "checks": {"second_person": true}}
+{"id": "abbr-03", "category": "abbreviations", "text": "pls call me asap", "tone": "casual", "checks": {}}
+{"id": "abbr-04", "category": "abbreviations", "text": "thx for the gift", "tone": "casual", "checks": {}}
+{"id": "abbr-05", "category": "abbreviations", "text": "see u tmrw", "tone": "casual", "checks": {}}
+{"id": "abbr-06", "category": "abbreviations", "text": "Dr. Rao will see you at 10 a.m.", "tone": "casual", "checks": {"preserve": ["10"], "ends_with": ".", "not_second_person_verb": true}}
+{"id": "emoji-01", "category": "emoji", "text": "Great job!! 🎉🎉", "tone": "casual", "checks": {"preserve": ["🎉🎉"]}}
+{"id": "emoji-02", "category": "emoji", "text": "Happy birthday 🎂 have a great day", "tone": "casual", "checks": {"preserve": ["🎂"]}}
+{"id": "emoji-03", "category": "emoji", "text": "👍", "tone": "casual", "checks": {"preserve": ["👍"], "api_rejects": true}, "notes": "No letter or digit: the API returns 422 by design; the pipeline itself passes it through."}
+{"id": "emoji-04", "category": "emoji", "text": "I miss you ❤️", "tone": "casual", "checks": {"preserve": ["❤"]}}
+{"id": "names-01", "category": "names_places", "text": "Meet me at Charminar near Hyderabad.", "tone": "casual", "checks": {"ends_with": "."}}
+{"id": "names-02", "category": "names_places", "text": "Sita and Ramesh are going to Vizag.", "tone": "casual", "checks": {"ends_with": ".", "not_second_person_verb": true}}
+{"id": "names-03", "category": "names_places", "text": "Call Amma", "tone": "casual", "checks": {}}
+{"id": "names-04", "category": "names_places", "text": "They are going to Tirupati tomorrow.", "tone": "casual", "checks": {"ends_with": ".", "not_second_person_verb": true}}
+{"id": "edge-01", "category": "edge", "text": "a", "tone": "casual", "checks": {"allow_no_telugu": true}}
+{"id": "edge-02", "category": "edge", "text": "lol", "tone": "casual", "checks": {"allow_no_telugu": true}}
+{"id": "edge-03", "category": "edge", "text": "12345", "tone": "casual", "checks": {"preserve": ["12345"], "allow_no_telugu": true}}
+{"id": "edge-04", "category": "edge", "text": "nenu vastanu", "tone": "casual", "checks": {"allow_no_telugu": true}, "notes": "Romanised Telugu input: out of scope, recorded as a known limitation."}
+{"id": "edge-05", "category": "edge", "text": "Hello hello hello hello hello hello hello hello hello hello", "tone": "casual", "checks": {}}
+{"id": "edge-06", "category": "edge", "text": "The quick brown fox jumps over the lazy dog.", "tone": "casual", "checks": {"ends_with": "."}}

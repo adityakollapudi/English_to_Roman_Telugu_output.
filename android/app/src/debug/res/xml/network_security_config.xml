@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG BUILDS ONLY: allow plain http to a development server on the PC / LAN
+     (10.0.2.2 = the PC from the emulator; 192.168.x.x from a phone on Wi-Fi).
+     The app itself still refuses http for any non-local address (UrlRules). -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>

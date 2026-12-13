@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "clients": 4,
+  "requests": 66,
+  "wall_seconds": 25.8,
+  "throughput_rps": 2.56,
+  "status_codes": {
+    "200": 50,
+    "422": 15,
+    "413": 1
+  },
+  "unexpected": [],
+  "latency_ms": {
+    "translate": {
+      "n": 41,
+      "p50": 2655,
+      "p95": 3224,
+      "max": 3301,
+      "mean": 2430
+    },
+    "transliterate": {
+      "n": 10,
+      "p50": 2,
+      "p95": 8,
+      "max": 8,
+      "mean": 3
+    },
+    "bad": {
+      "n": 15,
+      "p50": 1,
+      "p95": 2,
+      "max": 2,
+      "mean": 1
+    }
+  }
+}

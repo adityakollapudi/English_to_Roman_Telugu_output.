@@ -1,0 +1,656 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TeluguConnect API",
+    "description": "English → Telugu translation and Roman Telugu transliteration for TeluguConnect clients. Message text is never logged or stored.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Liveness and engine readiness",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/translate": {
+      "post": {
+        "tags": [
+          "translation"
+        ],
+        "summary": "Translate English to Telugu script and/or Roman Telugu",
+        "operationId": "translate_api_v1_translate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Access key missing or invalid (only when the server uses keys)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Mock engine has no fixture for this input (Phase 1)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached; see Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Engine not ready, or busy (code 'busy', Retry-After: 5)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/transliterate": {
+      "post": {
+        "tags": [
+          "translation"
+        ],
+        "summary": "Transliterate Telugu script to Roman Telugu",
+        "operationId": "transliterate_api_v1_transliterate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransliterateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransliterateResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Access key missing or invalid (only when the server uses keys)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Mock engine has no fixture for this input (Phase 1)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached; see Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Engine not ready, or busy (code 'busy', Retry-After: 5)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Server capabilities and defaults for clients",
+        "operationId": "get_server_settings_api_v1_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Defaults": {
+        "properties": {
+          "target_language": {
+            "type": "string",
+            "title": "Target Language"
+          },
+          "output_format": {
+            "type": "string",
+            "title": "Output Format"
+          },
+          "tone": {
+            "type": "string",
+            "title": "Tone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target_language",
+          "output_format",
+          "tone"
+        ],
+        "title": "Defaults"
+      },
+      "EngineInfo": {
+        "properties": {
+          "translation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation"
+          },
+          "transliteration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transliteration"
+          }
+        },
+        "type": "object",
+        "title": "EngineInfo"
+      },
+      "EngineStatus": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "ready"
+        ],
+        "title": "EngineStatus"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Features": {
+        "properties": {
+          "history": {
+            "type": "boolean",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "history"
+        ],
+        "title": "Features"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          },
+          "engines": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/EngineStatus"
+            },
+            "type": "object",
+            "title": "Engines"
+          },
+          "auth_required": {
+            "type": "boolean",
+            "title": "Auth Required",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "environment",
+          "engines"
+        ],
+        "title": "HealthResponse"
+      },
+      "Limits": {
+        "properties": {
+          "max_text_length": {
+            "type": "integer",
+            "title": "Max Text Length"
+          },
+          "max_request_bytes": {
+            "type": "integer",
+            "title": "Max Request Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "max_text_length",
+          "max_request_bytes"
+        ],
+        "title": "Limits"
+      },
+      "SettingsResponse": {
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "supported_target_languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Target Languages"
+          },
+          "output_formats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Output Formats"
+          },
+          "tones": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tones"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/Defaults"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "features": {
+            "$ref": "#/components/schemas/Features"
+          },
+          "engines": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Engines"
+          },
+          "mock_examples": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mock Examples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "api_version",
+          "supported_target_languages",
+          "output_formats",
+          "tones",
+          "defaults",
+          "limits",
+          "features",
+          "engines"
+        ],
+        "title": "SettingsResponse"
+      },
+      "TranslateRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "English text explicitly submitted by the user."
+          },
+          "target_language": {
+            "type": "string",
+            "const": "te",
+            "title": "Target Language",
+            "default": "te"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "telugu",
+              "roman",
+              "both"
+            ],
+            "title": "Output Format",
+            "default": "both"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "casual",
+              "formal"
+            ],
+            "title": "Tone",
+            "default": "casual"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TranslateRequest",
+        "examples": [
+          {
+            "output_format": "both",
+            "target_language": "te",
+            "text": "Where are you going?",
+            "tone": "casual"
+          }
+        ]
+      },
+      "TranslateResponse": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "telugu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telugu",
+            "description": "Null when output_format is 'roman'."
+          },
+          "roman_telugu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roman Telugu",
+            "description": "Null when output_format is 'telugu'."
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "casual",
+              "formal"
+            ],
+            "title": "Tone"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "telugu",
+              "roman",
+              "both"
+            ],
+            "title": "Output Format"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "tone",
+          "output_format",
+          "engine"
+        ],
+        "title": "TranslateResponse"
+      },
+      "TransliterateRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Telugu-script text."
+          },
+          "source_language": {
+            "type": "string",
+            "const": "te",
+            "title": "Source Language",
+            "default": "te"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TransliterateRequest",
+        "examples": [
+          {
+            "source_language": "te",
+            "text": "నువ్వు ఎక్కడికి వెళ్తున్నావు?"
+          }
+        ]
+      },
+      "TransliterateResponse": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "roman_telugu": {
+            "type": "string",
+            "title": "Roman Telugu"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "roman_telugu",
+          "engine"
+        ],
+        "title": "TransliterateResponse"
+      }
+    }
+  }
+}

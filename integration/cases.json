@@ -1,0 +1,46 @@
+{
+  "_about": "Phase 7 cross-client cases. run_all.py resolves them (server URL, generated text) and sends every case through the real API client of the Chrome extension, the Windows app and the Android keyboard. compare.py then checks that all three agree with each other and with the expectation. server: live = the real backend, fixture:<name> = a shared API fixture, dead = nothing listening, slow = answers after 4 s.",
+  "cases": [
+    {"id": "health-live", "op": "health", "server": "live", "expect": {"ok": true}},
+    {"id": "health-not-teluguconnect", "op": "health", "server": "fixture:translate_200_both", "expect": {"ok": false, "kind": "invalid_response", "retryable": false}},
+
+    {"id": "simple-greeting", "category": "simple", "text": "Good morning", "expect": {"ok": true}},
+    {"id": "simple-statement", "category": "simple", "text": "I am going home.", "expect": {"ok": true, "checks": {"ends_with": "."}}},
+    {"id": "casual-where", "category": "casual", "text": "Where are you going?", "tone": "casual", "expect": {"ok": true, "checks": {"ends_with": "?"}}},
+    {"id": "casual-photos", "category": "casual", "text": "Send me the photos from yesterday.", "tone": "casual", "expect": {"ok": true}},
+    {"id": "formal-where", "category": "formal", "text": "Where are you going?", "tone": "formal", "expect": {"ok": true, "checks": {"ends_with": "?", "differs_from": "casual-where"}}},
+    {"id": "formal-report", "category": "formal", "text": "Please send me the report by tomorrow.", "tone": "formal", "expect": {"ok": true}},
+    {"id": "question-eat", "category": "question", "text": "Did you eat?", "expect": {"ok": true, "checks": {"ends_with": "?"}}},
+    {"id": "question-time", "category": "question", "text": "What time does the movie start?", "expect": {"ok": true, "checks": {"ends_with": "?"}}},
+    {"id": "long-message", "category": "long", "text": "Hi, I reached the station a little late because of the traffic. The train is also delayed by one hour, so I will reach home only after dinner. Please do not wait for me. Tell mother that I bought the medicines she asked for. I will call you once I board the train.", "expect": {"ok": true, "checks": {"ends_with": "."}}},
+    {"id": "punctuation", "category": "punctuation", "text": "Wait... really?! That's great, thanks!", "expect": {"ok": true, "checks": {"ends_with": "!"}}},
+    {"id": "numbers-dates", "category": "numbers", "text": "Meet me at 5 pm on 12 March, bring 2 tickets.", "expect": {"ok": true, "checks": {"digits_preserved": true}}},
+    {"id": "numbers-money", "category": "numbers", "text": "The bill is 1500 rupees for 3 people.", "expect": {"ok": true, "checks": {"digits_preserved": true}}},
+    {"id": "mixed-telugu", "category": "mixed", "text": "Hi అమ్మ, I will call you tonight.", "expect": {"ok": true, "checks": {"telugu_contains": ["అమ్మ"]}}},
+    {"id": "multiline-emoji", "category": "multiline", "text": "Happy birthday! 🎂\nSee you tonight.", "expect": {"ok": true, "checks": {"same_line_count": true, "emoji_preserved": true}}},
+    {"id": "format-telugu-only", "category": "format", "text": "Thank you", "output_format": "telugu", "expect": {"ok": true, "checks": {"telugu_only": true}}},
+    {"id": "format-roman-only", "category": "format", "text": "Thank you", "output_format": "roman", "expect": {"ok": true, "checks": {"roman_only": true}}},
+
+    {"id": "empty-input", "category": "empty", "text": "", "expect": {"ok": false, "kind": "validation", "retryable": false}},
+    {"id": "whitespace-input", "category": "empty", "text": "   \n  ", "expect": {"ok": false, "kind": "validation", "retryable": false}},
+    {"id": "too-many-chars", "category": "limits", "text_repeat": {"unit": "a", "times": 2001}, "expect": {"ok": false, "kind": "validation", "retryable": false}},
+    {"id": "body-too-large", "category": "limits", "text_repeat": {"unit": "a", "times": 17000}, "expect": {"ok": false, "kind": "too_large", "retryable": false}},
+
+    {"id": "net-connection-refused", "category": "network", "text": "Hello", "server": "dead", "expect": {"ok": false, "kind": "network", "retryable": true}},
+    {"id": "net-timeout", "category": "network", "text": "Hello", "server": "slow", "timeout_ms": 2000, "expect": {"ok": false, "kind": "timeout", "retryable": true}},
+
+    {"id": "fx-401", "category": "invalid", "text": "Hello", "server": "fixture:error_401_unauthorized", "expect": {"ok": false, "kind": "unauthorized", "retryable": false}},
+    {"id": "fx-503-busy", "category": "invalid", "text": "Hello", "server": "fixture:error_503_busy", "expect": {"ok": false, "kind": "unavailable", "retryable": true}},
+    {"id": "fx-413", "category": "invalid", "text": "Hello", "server": "fixture:error_413_too_large", "expect": {"ok": false, "kind": "too_large", "retryable": false}},
+    {"id": "fx-422", "category": "invalid", "text": "Hello", "server": "fixture:error_422_validation", "expect": {"ok": false, "kind": "validation", "retryable": false}},
+    {"id": "fx-429", "category": "invalid", "text": "Hello", "server": "fixture:error_429_rate_limited", "expect": {"ok": false, "kind": "rate_limited", "retryable": true, "retry_after": 10}},
+    {"id": "fx-500", "category": "invalid", "text": "Hello", "server": "fixture:error_500_internal", "expect": {"ok": false, "kind": "server", "retryable": true}},
+    {"id": "fx-503", "category": "invalid", "text": "Hello", "server": "fixture:error_503_engine_unavailable", "expect": {"ok": false, "kind": "unavailable", "retryable": true}},
+    {"id": "fx-200-empty", "category": "invalid", "text": "Hello", "server": "fixture:invalid_200_empty_body", "expect": {"ok": false, "kind": "invalid_response", "retryable": true}},
+    {"id": "fx-200-malformed", "category": "invalid", "text": "Hello", "server": "fixture:invalid_200_malformed_json", "expect": {"ok": false, "kind": "invalid_response", "retryable": true}},
+    {"id": "fx-200-missing", "category": "invalid", "text": "Hello", "server": "fixture:invalid_200_missing_fields", "expect": {"ok": false, "kind": "invalid_response", "retryable": true}},
+    {"id": "fx-200-wrong-types", "category": "invalid", "text": "Hello", "server": "fixture:invalid_200_wrong_types", "expect": {"ok": false, "kind": "invalid_response", "retryable": true}},
+    {"id": "fx-502-html", "category": "invalid", "text": "Hello", "server": "fixture:invalid_502_html_proxy", "expect": {"ok": false, "kind": "network", "retryable": true}},
+    {"id": "fx-roman-when-both", "category": "invalid", "text": "Thank you", "server": "fixture:translate_200_roman_only", "expect": {"ok": false, "kind": "invalid_response", "retryable": true}}
+  ]
+}

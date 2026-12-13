@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/title"
+            android:textAppearance="@android:style/TextAppearance.Material.Headline" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/intro"
+            android:textAppearance="@android:style/TextAppearance.Material.Body1" />
+
+        <!-- Step 1 -->
+        <LinearLayout style="@style/Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/step1" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+                <TextView android:id="@+id/enableState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ok" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="@string/step1_detail" android:textColor="@color/muted" />
+            <Button android:id="@+id/enableButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/step1_button" />
+        </LinearLayout>
+
+        <!-- Step 2 -->
+        <LinearLayout style="@style/Card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/step2" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+                <TextView android:id="@+id/chooseState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ok" />
+            </LinearLayout>
+            <Button android:id="@+id/chooseButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/step2_button" />
+        </LinearLayout>
+
+        <!-- Try it -->
+        <LinearLayout android:id="@+id/tryBox" style="@style/Card" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/try_title" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+            <EditText android:id="@+id/tryInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/try_hint" android:inputType="textCapSentences|textMultiLine" android:minLines="2" android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <!-- Server -->
+        <LinearLayout style="@style/Card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/server" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/urlInput" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="textUri" android:importantForAutofill="no" android:hint="@string/url_placeholder" />
+                <Button android:id="@+id/testButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/test_save" />
+            </LinearLayout>
+            <TextView android:id="@+id/keyLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:labelFor="@+id/keyInput" android:text="@string/key_label" android:textColor="@color/muted" android:textSize="13sp" />
+            <EditText android:id="@+id/keyInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textPassword" android:importantForAutofill="no" android:hint="@string/key_placeholder" />
+            <TextView android:id="@+id/urlHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/muted" android:textSize="13sp" />
+            <TextView android:id="@+id/urlStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+
+        <!-- Defaults -->
+        <LinearLayout style="@style/Card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/defaults" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+            <RadioGroup android:id="@+id/toneGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <RadioButton android:id="@+id/toneCasual" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/tone_casual" android:layout_marginEnd="16dp" />
+                <RadioButton android:id="@+id/toneFormal" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/tone_formal" />
+            </RadioGroup>
+            <RadioGroup android:id="@+id/insertGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <RadioButton android:id="@+id/insertTelugu" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/insert_telugu" />
+                <RadioButton android:id="@+id/insertRoman" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/insert_roman" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- Privacy -->
+        <LinearLayout style="@style/Card">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/privacy" android:textAppearance="@android:style/TextAppearance.Material.Subhead" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:lineSpacingExtra="3dp" android:text="@string/privacy_text" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

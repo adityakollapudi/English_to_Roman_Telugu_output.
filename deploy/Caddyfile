@@ -1,0 +1,40 @@
+# HTTPS front for the TeluguConnect backend. Caddy gets and renews the certificate itself
+# (Let's Encrypt) as soon as DOMAIN points at this server and ports 80/443 are open.
+{
+	# Clients that send no TLS server name (e.g. Java with a single-label host such as
+	# "localhost") still get this site's certificate instead of a handshake error.
+	default_sni {$DOMAIN}
+}
+
+{$DOMAIN} {
+	encode gzip
+
+	# Reject oversized bodies before they reach Python (the app limit is 16 KB).
+	request_body {
+		max_size 32KB
+	}
+
+	# Swagger UI is off in production; only the API and /health are served.
+	@api path /health /api/v1/*
+	handle @api {
+		reverse_proxy backend:8000 {
+			# Caddy ignores X-Forwarded-For sent by clients and sets the real client IP.
+			transport http {
+				response_header_timeout 30s
+			}
+		}
+	}
+	handle {
+		respond "Not found" 404
+	}
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+	}
+
+	# Caddy's access log would include client IPs; keep it off (the app logs status and timing only).
+	log {
+		output discard
+	}
+}

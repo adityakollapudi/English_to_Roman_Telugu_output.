@@ -1,0 +1,26 @@
+# /etc/caddy/Caddyfile for the systemd setup. Replace api.example.com (twice) with your domain.
+{
+	# Clients that send no TLS server name still get this site's certificate.
+	default_sni api.example.com
+}
+
+api.example.com {
+	encode gzip
+	request_body {
+		max_size 32KB
+	}
+	@api path /health /api/v1/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle {
+		respond "Not found" 404
+	}
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+	}
+	log {
+		output discard
+	}
+}

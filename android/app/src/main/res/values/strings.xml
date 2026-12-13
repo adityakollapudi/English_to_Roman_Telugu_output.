@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TeluguConnect</string>
+    <string name="keyboard_name">TeluguConnect Keyboard</string>
+    <string name="subtype_label">English → Telugu</string>
+    <string name="process_text_label">TeluguConnect</string>
+
+    <string name="title">TeluguConnect keyboard</string>
+    <string name="intro">Type in English in WhatsApp (or any app), tap <b>తె</b>, then tap the Telugu or Roman Telugu version to replace your text. You press Send.</string>
+
+    <string name="step1">1. Enable the keyboard</string>
+    <string name="step1_detail">Android will warn that a keyboard can collect what you type. TeluguConnect only sends the draft you translate with తె (see Privacy below).</string>
+    <string name="step1_button">Open keyboard settings</string>
+    <string name="step2">2. Choose it</string>
+    <string name="step2_button">Choose keyboard</string>
+    <string name="done">✓ Done</string>
+    <string name="todo">Not yet</string>
+
+    <string name="server">Translation server</string>
+    <string name="url_hint">Emulator: http://10.0.2.2:8000. Phone on the same Wi-Fi: http://&lt;PC\'s IP&gt;:8000 (start the backend with --host 0.0.0.0). Default: %1$s</string>
+    <string name="url_placeholder">https://…</string>
+    <string name="test_save">Test &amp; save</string>
+    <string name="testing">Testing…</string>
+    <string name="connected">Connected (%1$s, API %2$s).</string>
+    <string name="http_note">\u0020Plain http is only for local testing; use https in production.</string>
+    <string name="not_saved">Not saved: %1$s</string>
+    <string name="key_label">Access key</string>
+    <string name="key_placeholder">Only if your server needs one</string>
+    <string name="key_needed">this server needs an access key. Ask the server\'s owner for one.</string>
+    <string name="key_bad">That access key doesn\'t look right. Paste it exactly as you received it.</string>
+    <string name="key_not_stored">couldn\'t store the access key securely on this phone.</string>
+    <string name="key_accepted">\u0020Access key accepted.</string>
+
+    <string name="defaults">Defaults</string>
+    <string name="tone_casual">Casual · నువ్వు</string>
+    <string name="tone_formal">Formal · మీరు</string>
+    <string name="insert_telugu">Highlight Telugu script</string>
+    <string name="insert_roman">Highlight Roman Telugu</string>
+
+    <string name="try_title">Try it</string>
+    <string name="try_hint">Type “Where are you going?”, then tap తె</string>
+
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">• Typing stays on your phone: keystrokes are not stored, logged or sent.\n• Only when you tap తె is the text in the current box sent to the server above, to be translated.\n• తె is disabled in password, number, phone, email and link fields.\n• The keyboard never sends messages. You press Send.\n• No history is kept. The access key (if any) is encrypted with the phone\'s keystore. Only these settings are saved, and they are excluded from backups.\n• The only permission is Internet access.</string>
+
+    <string name="translating">Translating…</string>
+    <string name="replace">Replace</string>
+    <string name="copy">Copy</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="telugu_label">TELUGU</string>
+    <string name="roman_label">ROMAN TELUGU</string>
+</resources>

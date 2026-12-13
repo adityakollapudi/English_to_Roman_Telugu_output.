@@ -1,0 +1,10 @@
+{
+  "status": 500,
+  "body": {
+    "error": {
+      "code": "internal_error",
+      "message": "Internal server error."
+    }
+  },
+  "client_must": "show generic error; allow manual retry once"
+}

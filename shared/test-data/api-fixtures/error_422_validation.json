@@ -1,0 +1,16 @@
+{
+  "status": 422,
+  "body": {
+    "error": {
+      "code": "validation_error",
+      "message": "Request validation failed.",
+      "details": [
+        {
+          "field": "text",
+          "message": "Value error, text must not be empty"
+        }
+      ]
+    }
+  },
+  "client_must": "show 'Type something to translate' near the input; do not retry"
+}

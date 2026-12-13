@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "body": {
+    "original": "Hi"
+  },
+  "client_must": "treat as server error (both outputs missing); never insert 'undefined'/'null'"
+}

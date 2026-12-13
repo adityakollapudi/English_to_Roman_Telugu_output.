@@ -1,0 +1,13 @@
+{
+  "status": 429,
+  "headers": {
+    "Retry-After": "10"
+  },
+  "body": {
+    "error": {
+      "code": "rate_limited",
+      "message": "Too many requests."
+    }
+  },
+  "client_must": "show 'Too many requests, wait N s' using Retry-After (rate limiting arrives in Phase 8)"
+}

@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body": {
+    "original": "Thank you",
+    "telugu": null,
+    "roman_telugu": "Dhanyavaadaalu",
+    "tone": "casual",
+    "output_format": "roman",
+    "engine": {
+      "translation": "indictrans2",
+      "transliteration": "indicxlit"
+    }
+  },
+  "client_must": "show only Roman; treat null telugu as 'not requested', not as an error"
+}

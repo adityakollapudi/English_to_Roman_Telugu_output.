@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "raw_body": "",
+  "client_must": "treat as server error"
+}

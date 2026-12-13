@@ -1,0 +1,13 @@
+{
+  "status": 401,
+  "headers": {
+    "WWW-Authenticate": "Bearer"
+  },
+  "body": {
+    "error": {
+      "code": "unauthorized",
+      "message": "Missing or invalid access key."
+    }
+  },
+  "client_must": "show 'Access key missing or wrong. Check Settings.'; no Retry; keep the English text"
+}
